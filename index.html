@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>品牌導購｜LINE LIFF 首頁</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <meta name="theme-color" content="#0F172A" />
+  <style>
+    :root{
+      --brand:#0F172A; /* Deep slate */
+      --accent:#D4805C; /* Warm accent */
+      --paper:#F4EFEB; /* Soft paper */
+    }
+    .glass{backdrop-filter:saturate(140%) blur(8px);}
+  </style>
+</head>
+<body class="min-h-screen bg-[var(--paper)] text-slate-800">
+  <!-- Top Bar -->
+  <header class="sticky top-0 z-40 bg-white/75 glass border-b border-slate-200">
+    <div class="max-w-md mx-auto px-4 py-3 flex items-center justify-between">
+      <div class="flex items-center gap-2">
+        <div class="w-8 h-8 rounded-xl bg-[var(--brand)]"></div>
+        <span class="font-semibold tracking-wide">YourBrand</span>
+      </div>
+      <a href="#cart" class="relative inline-flex items-center text-sm px-3 py-1.5 rounded-xl border border-slate-300 hover:bg-slate-50">
+        <span class="i-cart mr-1">🛒</span>
+        購物車
+        <span id="cartBadge" class="ml-2 hidden text-white bg-[var(--accent)] text-[10px] leading-none px-1.5 py-1 rounded-full"></span>
+      </a>
+    </div>
+  </header>
+
+  <!-- Hero / Welcome -->
+  <section class="max-w-md mx-auto px-4 pt-6">
+    <div class="rounded-2xl p-4 bg-gradient-to-br from-white to-slate-50 border border-slate-200 shadow-sm">
+      <div class="flex items-start gap-3">
+        <div class="w-12 h-12 rounded-2xl bg-[var(--accent)]/10 flex items-center justify-center text-2xl">✨</div>
+        <div class="flex-1">
+          <p class="text-sm text-slate-500">來自 <span id="kolNameChip" class="inline-flex items-center px-2 py-0.5 rounded-full bg-[var(--accent)]/15 text-[var(--accent)] font-medium"></span> 的專屬推薦</p>
+          <h1 class="mt-1 text-xl font-bold">歡迎加入！你的專屬 85 折優惠已就緒 🎁</h1>
+          <p class="mt-1 text-sm text-slate-600">使用下方按鈕領取優惠、瀏覽熱門商品，結帳時自動帶入 KOL 來源。</p>
+          <div class="mt-3 flex gap-2">
+            <button id="btnCoupon" class="px-3 py-2 rounded-xl text-white bg-[var(--accent)] hover:opacity-95 active:opacity-90">領取優惠碼</button>
+            <a id="btnProducts" href="#products" class="px-3 py-2 rounded-xl border border-slate-300 hover:bg-white">查看商品</a>
+            <button id="btnBind" class="px-3 py-2 rounded-xl border border-slate-300 hover:bg-white">綁定來源</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Steps -->
+  <section class="max-w-md mx-auto px-4 mt-6">
+    <ol class="grid grid-cols-3 gap-3 text-center text-xs text-slate-600">
+      <li class="rounded-xl bg-white border border-slate-200 p-3">
+        <div class="font-semibold">① 選商品</div>
+        <div class="mt-1">從推薦清單挑選</div>
+      </li>
+      <li class="rounded-xl bg-white border border-slate-200 p-3">
+        <div class="font-semibold">② 領優惠</div>
+        <div class="mt-1">KOL 專屬 85 折</div>
+      </li>
+      <li class="rounded-xl bg-white border border-slate-200 p-3">
+        <div class="font-semibold">③ 去結帳</div>
+        <div class="mt-1">來源自動帶入</div>
+      </li>
+    </ol>
+  </section>
+
+  <!-- Products -->
+  <section id="products" class="max-w-md mx-auto px-4 mt-6 mb-24">
+    <h2 class="text-lg font-semibold mb-3">🔥 熱銷推薦</h2>
+    <div class="grid grid-cols-2 gap-3">
+      <!-- Card Template 1 -->
+      <article class="group rounded-2xl overflow-hidden border border-slate-200 bg-white">
+        <a id="p1Link" class="block">
+          <div class="aspect-[4/3] bg-slate-100"></div>
+          <div class="p-3">
+            <h3 class="font-semibold leading-tight">玻尿酸精華液</h3>
+            <p class="text-sm text-slate-500 mt-0.5">補水亮膚 · 30ml</p>
+            <div class="mt-2 flex items-baseline justify-between">
+              <span class="text-[var(--brand)] font-bold">NT$599</span>
+              <button class="text-sm px-2 py-1 rounded-lg border border-slate-300 hover:bg-slate-50">加入</button>
+            </div>
+          </div>
+        </a>
+      </article>
+      <!-- Card Template 2 -->
+      <article class="group rounded-2xl overflow-hidden border border-slate-200 bg-white">
+        <a id="p2Link" class="block">
+          <div class="aspect-[4/3] bg-slate-100"></div>
+          <div class="p-3">
+            <h3 class="font-semibold leading-tight">保濕面膜 5 入</h3>
+            <p class="text-sm text-slate-500 mt-0.5">急速補水 · 溫和</p>
+            <div class="mt-2 flex items-baseline justify-between">
+              <span class="text-[var(--brand)] font-bold">NT$399</span>
+              <button class="text-sm px-2 py-1 rounded-lg border border-slate-300 hover:bg-slate-50">加入</button>
+            </div>
+          </div>
+        </a>
+      </article>
+    </div>
+
+    <!-- Promo Banner -->
+    <div class="mt-4 rounded-2xl border border-dashed border-[var(--accent)] bg-[var(--accent)]/5 p-4 text-sm">
+      🎉 使用 <span class="font-semibold">KOL85</span> 享 85 折，於結帳頁套用。
+    </div>
+  </section>
+
+  <!-- Sticky Footer CTA -->
+  <footer class="fixed bottom-0 inset-x-0 z-40">
+    <div class="max-w-md mx-auto m-4 rounded-2xl shadow-lg bg-white border border-slate-200">
+      <div class="px-4 py-3 flex items-center justify-between">
+        <div class="text-sm">
+          <div class="font-semibold">專屬優惠已啟用</div>
+          <div id="footKol" class="text-slate-500">來源：—</div>
+        </div>
+        <a id="ctaCheckout" class="px-4 py-2 rounded-xl text-white bg-[var(--brand)] hover:opacity-95 active:opacity-90">前往結帳</a>
+      </div>
+    </div>
+  </footer>
+  <!-- LIFF SDK -->
+  <script src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
+
+  <!-- App UI logic + LIFF initialization -->
+  <script>
+    // === 填入你的 LIFF ID ===
+    const LIFF_ID = "YOUR_LIFF_ID"; // 例：165xxxxxxx-xxxxx
+
+    // 小工具：Toast
+    function toast(msg){
+      const el=document.createElement('div');
+      el.className='fixed left-1/2 -translate-x-1/2 bottom-24 bg-slate-900 text-white text-sm px-3 py-2 rounded-xl shadow-lg';
+      el.textContent=msg; document.body.appendChild(el);
+      setTimeout(()=>{ el.remove(); }, 1800);
+    }
+
+    // 將 ref 參數帶到 URL
+    const withRef = (url, kol)=> `${url}${url.includes('?')?'&':'?'}ref=${encodeURIComponent(kol)}`;
+
+    // === 核心：初始化頁面與事件 ===
+    async function initPage(){
+      // 先用 URL / localStorage 讀 KOL
+      const qs = new URLSearchParams(location.search);
+      let kol = qs.get('kol') || localStorage.getItem('kol_ref') || 'KOL123';
+      let name = qs.get('name') || localStorage.getItem('kol_name') || '合作夥伴';
+
+      // 如果 LIFF 可用，試著用 LINE Profile 覆蓋顯示名稱
+      try{
+        if (window.liff?.isLoggedIn?.()){
+          const profile = await liff.getProfile();
+          if (!qs.get('name')) name = profile?.displayName || name;
+          localStorage.setItem('line_uid', profile?.userId || '');
+        }
+      }catch(e){ console.debug('getProfile failed:', e); }
+
+      // Persist
+      localStorage.setItem('kol_ref', kol);
+      localStorage.setItem('kol_name', name);
+
+      // UI slots
+      document.getElementById('kolNameChip').textContent = name;
+      document.getElementById('footKol').textContent = `來源：${name}（${kol}）`;
+
+      // Demo cart badge（純視覺）
+      const cartBadge = document.getElementById('cartBadge');
+      let count = Number(localStorage.getItem('demo_cart_cnt')||0);
+      function updateBadge(){ cartBadge.textContent = count; cartBadge.classList.toggle('hidden', count===0); }
+      updateBadge();
+      document.querySelectorAll('article button').forEach(btn=>{
+        btn.addEventListener('click',()=>{ count++; localStorage.setItem('demo_cart_cnt', count); updateBadge(); });
+      });
+
+      // 商品/結帳連結自動附上 ref
+      document.getElementById('p1Link').href = withRef('https://yourshop.com/product/1', kol);
+      document.getElementById('p2Link').href = withRef('https://yourshop.com/product/2', kol);
+      document.getElementById('ctaCheckout').href = withRef('https://yourshop.com/checkout', kol);
+
+      // Actions
+      document.getElementById('btnCoupon').addEventListener('click',async()=>{
+        navigator.clipboard?.writeText('KOL85');
+        toast('已複製優惠碼：KOL85');
+        // 送訊息給官方帳號（若在 LINE 內）
+        try{
+          if (window.liff?.isLoggedIn?.() && window.liff.isInClient()){
+            await liff.sendMessages([{ type:'text', text:'我領取了優惠碼 KOL85' }]);
+          }
+        }catch(err){ console.debug('sendMessages failed:', err); }
+      });
+
+      document.getElementById('btnBind').addEventListener('click',async()=>{
+        toast(`已綁定來源：${name}（${kol}）`);
+        try{
+          if (window.liff?.isLoggedIn?.() && window.liff.isInClient()){
+            await liff.sendMessages([{ type:'text', text:`綁定 KOL 來源：${name}（${kol}）` }]);
+          }
+        }catch(err){ console.debug('bind sendMessages failed:', err); }
+      });
+
+      // 顯示登入狀態（可選）
+      const statusEl = document.createElement('div');
+      statusEl.className='fixed right-3 bottom-3 text-[11px] bg-white/80 border border-slate-200 px-2 py-1 rounded-xl';
+      statusEl.textContent = window.liff?.isLoggedIn?.() ? 'LIFF: logged-in' : 'LIFF: guest';
+      document.body.appendChild(statusEl);
+    }
+
+    // === 初始化 LIFF ===
+    async function initLiff(){
+      // 如果無法載入 LIFF SDK，仍可當普通網頁使用
+      if (!window.liff){ await initPage(); return; }
+
+      try{
+        await liff.init({ liffId: LIFF_ID });
+        if (!liff.isLoggedIn()){
+          // 自動導向 LINE 登入（保持目前 URL）
+          liff.login({ redirectUri: window.location.href });
+          return; // 待登入返回再執行 initPage
+        }
+      }catch(e){
+        console.error('liff.init error:', e);
+        // 即使 init 失敗，仍讓頁面可用
+      }
+
+      await initPage();
+    }
+
+    // 啟動
+    (async()=>{ await initLiff(); })();
+  </script>
+
+</body>
+</html>
